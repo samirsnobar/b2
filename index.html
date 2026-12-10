@@ -145,43 +145,6 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        .robot-hop {
-            animation: robotHop 1.4s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-            transform-origin: center bottom;
-        }
-        .robot-hop-subtle {
-            animation: robotHopSubtle 2.1s ease-in-out infinite;
-            transform-origin: center bottom;
-        }
-        @keyframes robotHop {
-            0%, 100% { transform: translateY(0) scale(1, 1); }
-            14% { transform: translateY(2px) scale(1.07, 0.93); }
-            45% { transform: translateY(-16px) scale(0.95, 1.06); }
-            68% { transform: translateY(0) scale(1.06, 0.94); }
-            82% { transform: translateY(-6px) scale(0.98, 1.03); }
-        }
-        @keyframes robotHopSubtle {
-            0%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-5px); }
-            65% { transform: translateY(0); }
-        }
-        .robot-shadow {
-            animation: robotShadowPulse 1.4s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-        }
-        @keyframes robotShadowPulse {
-            0%, 100% { transform: scale(1); opacity: 0.38; }
-            45% { transform: scale(0.58); opacity: 0.14; }
-            68% { transform: scale(1.06); opacity: 0.42; }
-        }
-        .bot-pop-entrance {
-            animation: botPopEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes botPopEntrance {
-            0% { opacity: 0; transform: translateY(22px) scale(0.82); }
-            75% { opacity: 1; transform: translateY(-4px) scale(1.02); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
     </style>
 </head>
 <body class="bg-surfaceLight-50 text-slateDark-950 dark:bg-slateDark-950 dark:text-surfaceLight-50 transition-colors duration-300 min-h-screen overflow-x-hidden">
@@ -308,161 +271,6 @@
         <div id="itemDetailContent" class="bg-white dark:bg-slateDark-900 w-full max-w-xl rounded-3xl border border-surfaceLight-200 dark:border-slateDark-700 shadow-2xl overflow-hidden fade-view"></div>
     </div>
 
-    <!-- 5. B2 AI Assistant Bot -->
-    <div
-        id="aiBotPanel"
-        class="fixed bottom-24 end-4 sm:end-5 z-40 w-[calc(100vw-2rem)] sm:w-[400px] h-[520px] max-h-[75vh] rounded-3xl bg-white dark:bg-slateDark-900 border border-surfaceLight-200 dark:border-slateDark-700 shadow-2xl hidden flex-col overflow-hidden fade-view"
-        role="dialog"
-        aria-label="B2 AI Assistant"
-    >
-        <div class="p-4 bg-gradient-to-l from-slateDark-950 via-slateDark-800 to-[#252214] text-surfaceLight-50 border-b border-volt-400/30 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-full bg-volt-400 text-slateDark-950 flex items-center justify-center shrink-0 shadow-md shadow-volt-400/25">
-                    <i data-lucide="bot" class="w-5 h-5"></i>
-                </div>
-                <div class="min-w-0">
-                    <h3 id="aiBotTitle" class="font-black text-sm sm:text-base leading-tight truncate">مساعد B2 الذكي</h3>
-                    <p id="aiBotSubtitle" class="text-[11px] font-semibold text-volt-300/90 truncate">اسأل أي سؤال بأي لغة</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button
-                    type="button"
-                    id="aiBotClearBtn"
-                    onclick="clearBotChat()"
-                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-volt-400 hover:text-slateDark-950 disabled:opacity-40 flex items-center justify-center transition-colors cursor-pointer"
-                    aria-label="New chat"
-                >
-                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                </button>
-                <button
-                    type="button"
-                    onclick="toggleBotPanel(false)"
-                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-volt-400 hover:text-slateDark-950 flex items-center justify-center transition-colors cursor-pointer"
-                    aria-label="Close"
-                >
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-        </div>
-
-        <div id="aiBotMessages" class="flex-1 overflow-y-auto p-4 space-y-3 flex flex-col"></div>
-
-        <form
-            onsubmit="event.preventDefault(); sendBotMessage();"
-            class="p-3 border-t border-surfaceLight-200 dark:border-slateDark-800 bg-surfaceLight-50/70 dark:bg-slateDark-950/70 flex items-center gap-2"
-        >
-            <input
-                type="text"
-                dir="auto"
-                id="aiBotInput"
-                placeholder="اكتب أي سؤال بأي لغة..."
-                class="flex-1 bg-white dark:bg-slateDark-800 border border-surfaceLight-200 dark:border-slateDark-700 rounded-2xl py-2.5 px-4 text-sm focus:outline-none focus:border-volt-400 transition-colors"
-            />
-            <button
-                type="submit"
-                id="aiBotSendBtn"
-                class="w-10 h-10 rounded-2xl bg-volt-400 hover:bg-volt-300 disabled:opacity-45 text-slateDark-950 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                aria-label="Send"
-            >
-                <i data-lucide="send" class="w-4 h-4"></i>
-            </button>
-        </form>
-    </div>
-
-    <!-- Bouncing Robot Greeting Popup (shows automatically after splash) -->
-    <div id="aiBotGreeting" class="fixed bottom-24 end-4 sm:end-5 z-40 w-[calc(100vw-2rem)] sm:w-[340px] hidden bot-pop-entrance">
-        <div class="relative rounded-3xl bg-white dark:bg-slateDark-900 border-2 border-volt-400/70 shadow-2xl p-4">
-            <button
-                type="button"
-                onclick="dismissBotGreeting()"
-                class="absolute top-3 end-3 w-7 h-7 rounded-full bg-surfaceLight-100 hover:bg-volt-400 text-zinc-600 hover:text-slateDark-950 dark:bg-slateDark-800 dark:text-zinc-300 dark:hover:bg-volt-400 dark:hover:text-slateDark-950 flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Close"
-            >
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-
-            <div class="flex items-center gap-3 pe-7">
-                <button
-                    type="button"
-                    onclick="dismissBotGreeting(); toggleBotPanel(true);"
-                    class="flex flex-col items-center shrink-0 cursor-pointer focus:outline-none"
-                    aria-label="Open B2 Robot Chat"
-                >
-                    <div class="robot-hop">
-                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 drop-shadow-md" aria-hidden="true">
-                            <line x1="32" y1="7" x2="32" y2="15" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" />
-                            <circle cx="32" cy="6" r="4" fill="#fde047" stroke="#171a1f" stroke-width="1.5" />
-                            <rect x="7" y="26" width="6" height="12" rx="3" fill="#eab308" />
-                            <rect x="51" y="26" width="6" height="12" rx="3" fill="#eab308" />
-                            <rect x="12" y="15" width="40" height="31" rx="12" fill="#171a1f" stroke="#facc15" stroke-width="2.5" />
-                            <rect x="18" y="22" width="28" height="15" rx="7" fill="#0b0c10" stroke="#facc15" stroke-opacity="0.45" stroke-width="1.2" />
-                            <circle cx="25.5" cy="29.5" r="3" fill="#fde047" />
-                            <circle cx="38.5" cy="29.5" r="3" fill="#fde047" />
-                            <circle cx="26.5" cy="28.5" r="1" fill="#ffffff" />
-                            <circle cx="39.5" cy="28.5" r="1" fill="#ffffff" />
-                            <path d="M27.5 39.5C29 41.5 35 41.5 36.5 39.5" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" />
-                            <rect x="20" y="47" width="24" height="10" rx="5" fill="#1e2229" stroke="#facc15" stroke-width="2" />
-                            <circle cx="32" cy="52" r="2.4" fill="#facc15" />
-                            <rect x="22" y="57" width="7" height="4" rx="2" fill="#eab308" />
-                            <rect x="35" y="57" width="7" height="4" rx="2" fill="#eab308" />
-                        </svg>
-                    </div>
-                    <span class="w-9 h-1.5 rounded-full bg-black/25 dark:bg-volt-400/35 blur-[1px] robot-shadow"></span>
-                </button>
-
-                <div class="min-w-0">
-                    <p id="aiGreetingQuestion" class="font-black text-sm sm:text-base leading-snug text-slateDark-950 dark:text-white">مرحباً! 👋 كيف فيني ساعدك اليوم؟</p>
-                    <p id="aiGreetingSub" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-1">اسألني أي سؤال بأي لغة تحبها!</p>
-                </div>
-            </div>
-
-            <form
-                onsubmit="event.preventDefault(); submitGreetingQuestion();"
-                class="mt-3 flex items-center gap-2"
-            >
-                <input
-                    type="text"
-                    dir="auto"
-                    id="aiGreetingInput"
-                    placeholder="اكتب سؤالك للروبوت..."
-                    class="flex-1 bg-surfaceLight-50 dark:bg-slateDark-800 border border-surfaceLight-200 dark:border-slateDark-700 rounded-2xl py-2 px-3.5 text-xs sm:text-sm focus:outline-none focus:border-volt-400 transition-colors"
-                />
-                <button
-                    type="submit"
-                    class="w-9 h-9 rounded-2xl bg-volt-400 hover:bg-volt-300 text-slateDark-950 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                    aria-label="Send"
-                >
-                    <i data-lucide="send" class="w-4 h-4"></i>
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <button
-        type="button"
-        id="aiBotLauncher"
-        onclick="toggleBotPanel()"
-        class="fixed bottom-5 end-5 z-40 h-14 px-4 rounded-full bg-volt-400 hover:bg-volt-300 text-slateDark-950 font-black shadow-xl shadow-volt-400/25 border-2 border-white dark:border-slateDark-900 flex items-center gap-2 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-        aria-label="B2 AI Assistant"
-    >
-        <span id="aiBotLauncherRobot" class="robot-hop-subtle inline-flex">
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" aria-hidden="true">
-                <line x1="32" y1="7" x2="32" y2="15" stroke="#171a1f" stroke-width="3.2" stroke-linecap="round" />
-                <circle cx="32" cy="6" r="4" fill="#171a1f" />
-                <rect x="12" y="15" width="40" height="31" rx="12" fill="#171a1f" />
-                <rect x="18" y="22" width="28" height="15" rx="7" fill="#0b0c10" />
-                <circle cx="25.5" cy="29.5" r="3" fill="#fde047" />
-                <circle cx="38.5" cy="29.5" r="3" fill="#fde047" />
-                <path d="M27.5 39.5C29 41.5 35 41.5 36.5 39.5" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" />
-                <rect x="20" y="47" width="24" height="10" rx="5" fill="#171a1f" />
-                <circle cx="32" cy="52" r="2.2" fill="#facc15" />
-            </svg>
-        </span>
-        <i id="aiBotLauncherCloseIcon" data-lucide="x" class="w-5 h-5 hidden"></i>
-        <span id="aiBotLauncherLabel" class="text-sm">روبوت B2</span>
-    </button>
-
     <script>
         // ==========================================
         // 1. UI Translations (Arabic RTL & English LTR)
@@ -480,20 +288,7 @@
                 popularBadge: 'الأكثر طلباً',
                 currency: 'ل.س',
                 priceLabel: 'السعر',
-                noItemsFound: 'لا توجد أصناف مطابقة لبحثك',
-                botLauncher: 'روبوت B2',
-                botTitle: 'مساعد B2 الذكي',
-                botSubtitle: 'اسأل أي سؤال بأي لغة',
-                greetingQuestion: 'مرحباً! 👋 كيف فيني ساعدك اليوم؟',
-                greetingSub: 'اسألني أي سؤال بأي لغة تحبها!',
-                greetingPlaceholder: 'اكتب سؤالك للروبوت...',
-                botWelcome: 'أهلاً بك! أنا مساعدك الذكي، يمكنك سؤالي عن أي موضوع وبأي لغة تفضلها، كما يمكنني مساعدتك في اختيار وجبتك من مطاعم B2.',
-                botPlaceholder: 'اكتب أي سؤال بأي لغة...',
-                botSuggestions: [
-                    'اشرحلي فكرة بأسلوب بسيط',
-                    'ترجم نصاً إلى الفرنسية أو الإنجليزية',
-                    'اقترحلي وجبة من مطاعم B2'
-                ]
+                noItemsFound: 'لا توجد أصناف مطابقة لبحثك'
             },
             en: {
                 brandName: 'B2 Platform',
@@ -507,20 +302,7 @@
                 popularBadge: 'Popular',
                 currency: 'SYP',
                 priceLabel: 'Price',
-                noItemsFound: 'No menu items match your search',
-                botLauncher: 'B2 Robot',
-                botTitle: 'B2 AI Assistant',
-                botSubtitle: 'Ask anything in any language',
-                greetingQuestion: 'Hi there! 👋 How can I help you today?',
-                greetingSub: 'Ask me any question in any language!',
-                greetingPlaceholder: 'Ask the robot anything...',
-                botWelcome: 'Welcome! Ask me anything on any topic in any language, or ask for meal recommendations from B2 restaurants.',
-                botPlaceholder: 'Ask any question in any language...',
-                botSuggestions: [
-                    'Explain a topic simply',
-                    'Help me write or translate',
-                    'Recommend a meal from B2'
-                ]
+                noItemsFound: 'No menu items match your search'
             }
         };
 
@@ -1101,7 +883,6 @@
                 splashEl.classList.add('opacity-0', 'pointer-events-none');
                 setTimeout(() => {
                     splashEl.classList.add('hidden');
-                    showBotGreetingOnce();
                 }, 450);
             }, durationMs);
         }
@@ -1162,7 +943,6 @@
             if (selectedRestaurantId) {
                 renderSelectedRestaurantMenu(selectedRestaurantId);
             }
-            updateBotLanguageUI();
             lucide.createIcons();
         }
 
@@ -1459,245 +1239,11 @@
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeItemModal();
-                if (botPanelOpen) toggleBotPanel(false);
             }
         });
 
         // ==========================================
-        // 11. B2 AI Assistant Bot
-        // ==========================================
-        let botPanelOpen = false;
-        let botIsLoading = false;
-        let botMessages = [];
-        let botHasGreeted = false;
-
-        function showBotGreetingOnce() {
-            if (botHasGreeted || botPanelOpen) return;
-            botHasGreeted = true;
-            const greetingEl = document.getElementById('aiBotGreeting');
-            if (greetingEl) {
-                greetingEl.classList.remove('hidden');
-                lucide.createIcons();
-            }
-        }
-
-        function dismissBotGreeting() {
-            const greetingEl = document.getElementById('aiBotGreeting');
-            if (greetingEl) {
-                greetingEl.classList.add('hidden');
-            }
-        }
-
-        function submitGreetingQuestion() {
-            const inputEl = document.getElementById('aiGreetingInput');
-            const text = inputEl ? inputEl.value.trim() : '';
-            if (!text) return;
-            if (inputEl) inputEl.value = '';
-            dismissBotGreeting();
-            toggleBotPanel(true);
-            sendBotMessage(text);
-        }
-
-        function appendFormattedText(parentEl, rawText) {
-            const lines = String(rawText).split('\n');
-            lines.forEach((line, lineIdx) => {
-                const parts = line.split(/(\*\*[^*]+\*\*)/g);
-                parts.forEach((part) => {
-                    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-                        const strong = document.createElement('strong');
-                        strong.className = 'font-extrabold';
-                        strong.textContent = part.slice(2, -2);
-                        parentEl.appendChild(strong);
-                    } else if (part.length > 0) {
-                        parentEl.appendChild(document.createTextNode(part));
-                    }
-                });
-                if (lineIdx < lines.length - 1) {
-                    parentEl.appendChild(document.createElement('br'));
-                }
-            });
-        }
-
-        function updateBotLanguageUI() {
-            const t = translations[currentLang];
-            const titleEl = document.getElementById('aiBotTitle');
-            const subEl = document.getElementById('aiBotSubtitle');
-            const inputEl = document.getElementById('aiBotInput');
-            const labelEl = document.getElementById('aiBotLauncherLabel');
-            const greetQEl = document.getElementById('aiGreetingQuestion');
-            const greetSubEl = document.getElementById('aiGreetingSub');
-            const greetInputEl = document.getElementById('aiGreetingInput');
-
-            if (titleEl) titleEl.textContent = t.botTitle;
-            if (subEl) subEl.textContent = t.botSubtitle;
-            if (inputEl) inputEl.placeholder = t.botPlaceholder;
-            if (greetQEl) greetQEl.textContent = t.greetingQuestion;
-            if (greetSubEl) greetSubEl.textContent = t.greetingSub;
-            if (greetInputEl) greetInputEl.placeholder = t.greetingPlaceholder;
-            if (labelEl) {
-                labelEl.textContent = t.botLauncher;
-                labelEl.classList.toggle('hidden', botPanelOpen);
-            }
-            renderBotMessages();
-        }
-
-        function toggleBotPanel(forceState) {
-            botPanelOpen = typeof forceState === 'boolean' ? forceState : !botPanelOpen;
-            if (botPanelOpen) dismissBotGreeting();
-            const panel = document.getElementById('aiBotPanel');
-            const robotIcon = document.getElementById('aiBotLauncherRobot');
-            const closeIcon = document.getElementById('aiBotLauncherCloseIcon');
-            const label = document.getElementById('aiBotLauncherLabel');
-
-            if (panel) {
-                panel.classList.toggle('hidden', !botPanelOpen);
-                panel.classList.toggle('flex', botPanelOpen);
-            }
-            if (robotIcon) {
-                robotIcon.classList.toggle('hidden', botPanelOpen);
-                robotIcon.classList.toggle('inline-flex', !botPanelOpen);
-            }
-            if (closeIcon) {
-                closeIcon.classList.toggle('hidden', !botPanelOpen);
-            }
-            if (label) {
-                label.classList.toggle('hidden', botPanelOpen);
-            }
-            if (botPanelOpen) {
-                renderBotMessages();
-                const inputEl = document.getElementById('aiBotInput');
-                if (inputEl) setTimeout(() => inputEl.focus(), 60);
-            }
-            lucide.createIcons();
-        }
-
-        function clearBotChat() {
-            if (botIsLoading) return;
-            botMessages = [];
-            renderBotMessages();
-        }
-
-        function renderBotMessages() {
-            const container = document.getElementById('aiBotMessages');
-            if (!container) return;
-
-            const t = translations[currentLang];
-            container.innerHTML = '';
-
-            const clearBtn = document.getElementById('aiBotClearBtn');
-            if (clearBtn) {
-                clearBtn.disabled = botMessages.length === 0 || botIsLoading;
-            }
-
-            const welcomeBubble = document.createElement('div');
-            welcomeBubble.className = 'self-start bg-surfaceLight-100 dark:bg-slateDark-800 text-slateDark-950 dark:text-zinc-100 border border-surfaceLight-200 dark:border-slateDark-700 rounded-2xl rounded-es-sm px-3.5 py-2.5 text-sm leading-relaxed max-w-[88%]';
-            welcomeBubble.textContent = t.botWelcome;
-            container.appendChild(welcomeBubble);
-
-            if (botMessages.length === 0) {
-                const suggestionsWrap = document.createElement('div');
-                suggestionsWrap.className = 'flex flex-wrap gap-2 pt-1';
-                t.botSuggestions.forEach((suggestion) => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'text-xs font-bold px-3 py-2 rounded-xl bg-surfaceLight-100 hover:bg-volt-400 hover:text-slateDark-950 dark:bg-slateDark-800 dark:hover:bg-volt-400 dark:hover:text-slateDark-950 border border-surfaceLight-200 dark:border-slateDark-700 transition-colors cursor-pointer text-start';
-                    btn.textContent = suggestion;
-                    btn.onclick = () => sendBotMessage(suggestion);
-                    suggestionsWrap.appendChild(btn);
-                });
-                container.appendChild(suggestionsWrap);
-            }
-
-            botMessages.forEach((msg) => {
-                const bubble = document.createElement('div');
-                bubble.setAttribute('dir', 'auto');
-                if (msg.role === 'user') {
-                    bubble.className = 'self-end bg-volt-400 text-slateDark-950 font-semibold rounded-2xl rounded-ee-sm px-3.5 py-2.5 text-sm leading-relaxed max-w-[85%] shadow-sm';
-                    bubble.textContent = msg.text;
-                } else if (msg.role === 'error') {
-                    bubble.className = 'self-start bg-red-500/10 text-red-600 dark:text-red-300 border border-red-500/30 rounded-2xl px-3.5 py-2.5 text-xs font-semibold leading-relaxed max-w-[90%]';
-                    bubble.textContent = msg.text;
-                } else {
-                    bubble.className = 'self-start bg-surfaceLight-100 dark:bg-slateDark-800 text-slateDark-950 dark:text-zinc-100 border border-surfaceLight-200 dark:border-slateDark-700 rounded-2xl rounded-es-sm px-3.5 py-2.5 text-sm leading-relaxed max-w-[88%]';
-                    appendFormattedText(bubble, msg.text);
-                }
-                container.appendChild(bubble);
-            });
-
-            if (botIsLoading) {
-                const loader = document.createElement('div');
-                loader.className = 'self-start bg-surfaceLight-100 dark:bg-slateDark-800 border border-surfaceLight-200 dark:border-slateDark-700 rounded-2xl rounded-es-sm px-4 py-3 flex items-center gap-1.5';
-                loader.innerHTML = '<span class="w-2 h-2 rounded-full bg-volt-400 animate-bounce"></span><span class="w-2 h-2 rounded-full bg-volt-400 animate-bounce [animation-delay:150ms]"></span><span class="w-2 h-2 rounded-full bg-volt-400 animate-bounce [animation-delay:300ms]"></span>';
-                container.appendChild(loader);
-            }
-
-            container.scrollTop = container.scrollHeight;
-        }
-
-        async function sendBotMessage(presetText) {
-            const inputEl = document.getElementById('aiBotInput');
-            const sendBtn = document.getElementById('aiBotSendBtn');
-            const rawText = typeof presetText === 'string' ? presetText : (inputEl ? inputEl.value : '');
-            const trimmed = rawText.trim();
-            if (!trimmed || botIsLoading) return;
-
-            const historyPayload = botMessages
-                .filter(m => m.role !== 'error')
-                .map(m => ({ role: m.role, text: m.text }));
-
-            botMessages.push({ role: 'user', text: trimmed });
-            if (typeof presetText !== 'string' && inputEl) {
-                inputEl.value = '';
-            }
-            botIsLoading = true;
-            if (inputEl) inputEl.disabled = true;
-            if (sendBtn) sendBtn.disabled = true;
-            renderBotMessages();
-
-            try {
-                if (window.location.protocol === 'file:') {
-                    throw new Error(
-                        currentLang === 'ar'
-                            ? 'يتطلب مساعد الذكاء الاصطناعي تشغيل الخادم الخلفي عبر التطبيق أو Node.js.'
-                            : 'AI Assistant requires running the app backend server.'
-                    );
-                }
-
-                const response = await fetch('/api/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: trimmed,
-                        history: historyPayload,
-                        lang: currentLang,
-                        selectedRestaurantId
-                    })
-                });
-
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok || !data.reply) {
-                    throw new Error(data.error || `Request failed (${response.status})`);
-                }
-
-                botMessages.push({ role: 'model', text: data.reply });
-            } catch (err) {
-                const msg = err && err.message
-                    ? err.message
-                    : (currentLang === 'ar' ? 'تعذر الاتصال بالمساعد حالياً.' : 'Unable to reach AI assistant right now.');
-                botMessages.push({ role: 'error', text: msg });
-            } finally {
-                botIsLoading = false;
-                if (inputEl) {
-                    inputEl.disabled = false;
-                    inputEl.focus();
-                }
-                if (sendBtn) sendBtn.disabled = false;
-                renderBotMessages();
-            }
-        }
-
-        // ==========================================
-        // 12. Initialization
+        // 11. Initialization
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
             loadSavedTheme();
